@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Apology | I Should Have Answered</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ivory: #f9f7f4;
+            --light-ivory: #fffefc;
+            --dark-ivory: #f0ede8;
+            --burgundy: #800020;
+            --deep-burgundy: #5c0017;
+            --rose-gold: #b76e79;
+            --black: #2c2c2c;
+            --gray: #5a5a5a;
+            --light-gray: #8a8a8a;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--ivory);
+            color: var(--black);
+            overflow-x: hidden;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+        
+        /* Modern minimalist header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px 50px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: transparent;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .header.scrolled {
+            background: rgba(249, 247, 244, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(128, 0, 32, 0.05);
+            padding: 18px 50px;
+        }
+        
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--burgundy);
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--burgundy);
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.5s ease;
+        }
+        
+        .logo:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .nav-link {
+            color: var(--gray);
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-link:before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--burgundy);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            color: var(--burgundy);
+        }
+        
+        .nav-link:hover:before {
+            width: 100%;
+        }
+        
+        /* Modern hero with geometric elements */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--ivory) 0%, var(--dark-ivory) 100%);
+        }
+        
+        .hero-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: 
+                radial-gradient(circle at 20% 80%, var(--burgundy) 0px, transparent 50%),
+                radial-gradient(circle at 80% 20%, var(--burgundy) 0px, transparent 50%),
+                radial-gradient(circle at 40% 40%, var(--rose-gold) 0px, transparent 50%),
+                radial-gradient(circle at 60% 60%, var(--rose-gold) 0px, transparent 50%);
+            background-size: 400px 400px;
+            animation: floatBackground 30s infinite linear;
+        }
+        
+        @keyframes floatBackground {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(100px, 100px) rotate(360deg); }
+        }
+        
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            padding: 0 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            z-index: 2;
+        }
+        
+        .hero-text {
+            padding-right: 40px;
+        }
+        
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.2rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            color: var(--black);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .hero-title span {
+            color: var(--burgundy);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-title span:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 8px;
+            bottom: 5px;
+            left: 0;
+            background-color: rgba(128, 0, 32, 0.15);
+            z-index: -1;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            color: var(--gray);
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .hero-visual {
+            position: relative;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .phone-ring {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 2px dashed rgba(128, 0, 32, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotateRing 20s linear infinite;
+        }
+        
+        @keyframes rotateRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .phone-icon {
+            font-size: 8rem;
+            color: var(--burgundy);
+            animation: pulsePhone 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(128, 0, 32, 0.2));
+        }
+        
+        @keyframes pulsePhone {
+            0% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+        
+        .missed-indicator {
+            position: absolute;
+            top: 50%;
+            right: 50%;
+            transform: translate(120px, -120px);
+            background: var(--burgundy);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 25px rgba(128, 0, 32, 0.3);
+            opacity: 0;
+            transform: translate(120px, -120px) scale(0.8);
+        }
+        
+        /* Modern button */
+        .cta-button {
+            background: linear-gradient(135deg, var(--burgundy) 0%, var(--deep-burgundy) 100%);
+            color: white;
+            border: none;
+            padding: 18px 48px;
+            font-size: 1.2rem;
+            border-radius: 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(128, 0, 32, 0.2);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .cta-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.6s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(128, 0, 32, 0.3);
+        }
+        
+        .cta-button:hover:before {
+            left: 100%;
+        }
+        
+        /* Asymmetric content sections */
+        .content-section {
+            padding: 150px 50px;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .content-section:nth-child(odd) .content-container {
+            margin-left: auto;
+        }
+        
+        .content-section:nth-child(even) {
+            background-color: var(--light-ivory);
+        }
+        
+        .content-container {
+            max-width: 1000px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .content-visual {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .visual-element {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(128, 0, 32, 0.05) 0%, rgba(183, 110, 121, 0.05) 100%);
+            border: 1px solid rgba(128, 0, 32, 0.1);
+            position: relative;
+            transform: rotate(45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .visual-icon {
+            transform: rotate(-45deg);
+            font-size: 5rem;
+            color: var(--burgundy);
+            opacity: 0.7;
+        }
+        
+        .content-text {
+            padding: 40px;
+        }
+        
+        .section-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--burgundy);
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        
+        .content-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 30px;
+            color: var(--black);
+            font-weight: 600;
+            line-height: 1.2;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .content-body {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-weight: 300;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .highlight {
+            color: var(--burgundy);
+            font-weight: 500;
+            position: relative;
+            padding: 0 2px;
+        }
+        
+        .highlight:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 6px;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(128, 0, 32, 0.1);
+            z-index: -1;
+        }
+        
+        /* Interactive timeline */
+        .timeline-section {
+            padding: 150px 50px;
+            background: linear-gradient(135deg, var(--dark-ivory) 0%, var(--ivory) 100%);
+        }
+        
+        .timeline-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 80px;
+            color: var(--black);
+            font-weight: 600;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--burgundy), transparent);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 100px;
+            width: 50%;
+            padding: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+            padding-right: 70px;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+            padding-left: 70px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--burgundy);
+            border: 4px solid var(--ivory);
+            box-shadow: 0 0 0 4px rgba(128, 0, 32, 0.2);
+            top: 40px;
+        }
+        
+        .timeline-item:nth-child(odd):before {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even):before {
+            left: -10px;
+        }
+        
+        .timeline-time {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--burgundy);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 30px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--burgundy);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            border-left: none;
+            border-right: 4px solid var(--burgundy);
+        }
+        
+        .timeline-text {
+            font-size: 1.1rem;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        /* Final apology section */
+        .final-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 150px 30px;
+            background: var(--light-ivory);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .final-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 20px, var(--burgundy) 20px, var(--burgundy) 21px),
+                repeating-linear-gradient(90deg, transparent, transparent 20px, var(--burgundy) 20px, var(--burgundy) 21px);
+            animation: scrollBackground 20s linear infinite;
+        }
+        
+        @keyframes scrollBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(20px, 20px); }
+        }
+        
+        .final-container {
+            max-width: 800px;
+            z-index: 2;
+        }
+        
+        .final-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 60px;
+            color: var(--black);
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .final-text {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            color: var(--gray);
+            font-weight: 300;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .final-cta {
+            margin: 60px 0;
+            position: relative;
+        }
+        
+        .phone-cta {
+            background: linear-gradient(135deg, var(--burgundy) 0%, var(--deep-burgundy) 100%);
+            color: white;
+            border: none;
+            padding: 24px 70px;
+            font-size: 1.8rem;
+            border-radius: 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            letter-spacing: 2px;
+            box-shadow: 0 15px 40px rgba(128, 0, 32, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .phone-cta:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .phone-cta:hover:before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .phone-cta:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(128, 0, 32, 0.4);
+        }
+        
+        .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            margin-top: 80px;
+            font-style: italic;
+            color: var(--black);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        /* Footer */
+        .footer {
+            padding: 80px 50px;
+            text-align: center;
+            background: var(--ivory);
+            border-top: 1px solid rgba(128, 0, 32, 0.1);
+        }
+        
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--burgundy);
+            margin-bottom: 30px;
+            display: inline-block;
+            position: relative;
+        }
+        
+        .footer-text {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            color: var(--light-gray);
+            line-height: 1.6;
+        }
+        
+        .copyright {
+            color: var(--light-gray);
+            margin-top: 40px;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .hero-container, .content-container {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .hero-text {
+                padding-right: 0;
+                text-align: center;
+            }
+            
+            .content-section:nth-child(odd) .content-container {
+                margin-left: 0;
+            }
+            
+            .content-text {
+                order: 2;
+                text-align: center;
+            }
+            
+            .content-visual {
+                order: 1;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .hero-title { font-size: 3.5rem; }
+            .content-title { font-size: 2.8rem; }
+            .timeline-title, .final-title { font-size: 3rem; }
+            .header { padding: 20px 30px; }
+            .nav-links { display: none; }
+            .content-section, .timeline-section { padding: 100px 30px; }
+            
+            .timeline:before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                text-align: left !important;
+                padding-left: 70px !important;
+                padding-right: 30px !important;
+            }
+            
+            .timeline-item:before {
+                left: 20px !important;
+                right: auto !important;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content {
+                border-right: none;
+                border-left: 4px solid var(--burgundy);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.8rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .content-title { font-size: 2.3rem; }
+            .timeline-title, .final-title { font-size: 2.5rem; }
+            .final-text { font-size: 1.2rem; }
+            .phone-cta { padding: 20px 50px; font-size: 1.5rem; }
+            .content-section, .timeline-section { padding: 80px 20px; }
+            .hero-container, .content-container { padding: 0 20px; }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title { font-size: 2.3rem; }
+            .content-title { font-size: 2rem; }
+            .timeline-title, .final-title { font-size: 2rem; }
+            .phone-ring { width: 250px; height: 250px; }
+            .phone-icon { font-size: 6rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Modern header -->
+    <header class="header" id="header">
+        <div class="logo">To my love</div>
+        <nav class="nav-links">
+            <a href="#moment" class="nav-link">The Moment</a>
+            <a href="#understanding" class="nav-link">Understanding</a>
+            <a href="#timeline" class="nav-link">What Happened</a>
+            <a href="#promise" class="nav-link">My Promise</a>
+        </nav>
+    </header>
+
+    <!-- Hero section with geometric background -->
+    <section class="hero" id="moment">
+        <div class="hero-background"></div>
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1 class="hero-title">I Missed <span>Your Call</span></h1>
+                <p class="hero-subtitle">That moment when your name appeared on my screen, I should have answered. I'm sorry .</p>
+                <button class="cta-button" id="ctaButton">
+                    <i class="fas fa-heart"></i> To the Apology 🫡
+                </button>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-ring">
+                    <div class="phone-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                </div>
+                <div class="missed-indicator">1</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Asymmetric content section 1 -->
+    <section class="content-section" id="understanding">
+        <div class="content-container">
+            <div class="content-visual">
+                <div class="visual-element">
+                    <div class="visual-icon">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="content-text">
+                <div class="section-number">01</div>
+                <h2 class="content-title">What I Failed to Hear</h2>
+                <p class="content-body">When your call came through, I was preoccupied. I told myself I'd call back in a moment, but I took too long, I realize now that a phone call is more than just a call to you my love, it's an <span class="highlight">invitation to connect and spend time with you, scarce as it is now</span>.</p>
+                <p class="content-body">My failure to answer wasn't just about missing a conversation. It was about missing an opportunity to be there for you when you reached out to spend time with me.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive timeline -->
+    <section class="timeline-section" id="timeline">
+        <div class="timeline-container">
+            <h2 class="timeline-title">The Moment It Happened</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">7.01 PM</div>
+                    <div class="timeline-content">
+                        <p class="timeline-text">Your name appeared on my screen. The phone rang, vibrating with urgency. I saw it, recognized it, and...I hesitated, as I rushed to my God-Forsaken room.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">7:02 PM</div>
+                    <div class="timeline-content">
+                        <p class="timeline-text">The ringing stopped. Silence filled the space where your voice should have been. I told myself I'd call right back, but distractions pulled me away.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">7.02 PM</div>
+                    <div class="timeline-content">
+                        <p class="timeline-text">The realization hit me. I checked my phone, saw the missed call notification, and felt a pang of regret. The moment had passed, and I couldn't get it back.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Asymmetric content section 2 -->
+    <section class="content-section" id="promise">
+        <div class="content-container">
+            <div class="content-text">
+                <div class="section-number">02</div>
+                <h2 class="content-title">My Commitment to You</h2>
+                <p class="content-body">I can't change what happened, but I can change what happens next. From this moment forward:</p>
+                <ul style="list-style: none; margin: 30px 0;">
+                    <li style="margin-bottom: 15px; padding-left: 30px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--burgundy);">•</span>
+                        <span style="color: var(--gray);">Your calls will be <span class="highlight">priority one</span>—no hesitation, no delays, to the very best of my abilities</span>
+                    </li>
+                    <li style="margin-bottom: 15px; padding-left: 30px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--burgundy);">•</span>
+                        <span style="color: var(--gray);">If I can't answer, I'll <span class="highlight">text immediately</span> to let you know</span>
+                    </li>
+                    <li style="margin-bottom: 15px; padding-left: 30px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--burgundy);">•</span>
+                        <span style="color: var(--gray);">I'll return every missed call <span class="highlight">within 30 seconds or less</span></span>
+                    </li>
+                    <li style="padding-left: 30px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--burgundy);">•</span>
+                        <span style="color: var(--gray);">I'll be <span class="highlight">fully present</span> when we talk—no distractions(cross my heart)</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="content-visual">
+                <div class="visual-element" style="transform: rotate(-45deg);">
+                    <div class="visual-icon" style="transform: rotate(45deg);">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final apology section -->
+    <section class="final-section">
+        <div class="final-background"></div>
+        <div class="final-container">
+            <h2 class="final-title">My Sincere Apology</h2>
+            <p class="final-text">I am truly sorry for missing your call. It was thoughtless, and it doesn't reflect how much I value our connection or how important your voice(and you as my love😔) is to me.</p>
+            <p class="final-text">You deserve better than to be put on hold😔. You deserve to feel heard, valued, and important—because you are, Always🥺.</p>
+            
+            <div class="final-cta">
+                <button class="phone-cta" id="phoneCta">
+                    <i class="fas fa-phone-alt"></i> Call Me Now🥺
+                </button>
+            </div>
+            
+            <p class="final-text">I hope you can forgive this moment of inattention. I'm here now, ready to listen {attentivelyy!!} to whatever you wanted to share when you called.</p>
+            
+            <div class="signature">Waiting to hear your voice,</div>
+            <div class="signature" style="font-size: 3rem; margin-top: 10px; color: var(--burgundy);">Always🥺</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">My Apology</div>
+        <p class="footer-text">A heartfelt acknowledgment of a missed call and a commitment to do better. Every call remains an opportunity to strengthen our bond 🫡.</p>
+        <p class="copyright">© 2025 leo | To my love, and beyond 💖</p>
+    </footer>
+
+    <script>
+        // Animate elements on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate hero elements with staggered timing
+            const heroTitle = document.querySelector('.hero-title');
+            const heroSubtitle = document.querySelector('.hero-subtitle');
+            const ctaButton = document.querySelector('#ctaButton');
+            const missedIndicator = document.querySelector('.missed-indicator');
+            
+            setTimeout(() => {
+                heroTitle.style.transition = 'opacity 1.2s ease, transform 1.2s ease';
+                heroTitle.style.opacity = '1';
+                heroTitle.style.transform = 'translateY(0)';
+            }, 300);
+            
+            setTimeout(() => {
+                heroSubtitle.style.transition = 'opacity 1.2s ease 0.4s, transform 1.2s ease 0.4s';
+                heroSubtitle.style.opacity = '1';
+                heroSubtitle.style.transform = 'translateY(0)';
+            }, 800);
+            
+            setTimeout(() => {
+                ctaButton.style.transition = 'opacity 0.8s ease 0.8s, transform 0.8s ease 0.8s, all 0.4s';
+                ctaButton.style.opacity = '1';
+                ctaButton.style.transform = 'translateY(0)';
+            }, 1200);
+            
+            setTimeout(() => {
+                missedIndicator.style.transition = 'opacity 1s ease 1.5s, transform 1s ease 1.5s';
+                missedIndicator.style.opacity = '1';
+                missedIndicator.style.transform = 'translate(120px, -120px) scale(1)';
+            }, 1500);
+            
+            // Create floating burgundy particles
+            createParticles();
+        });
+
+        // Create floating particles for background
+        function createParticles() {
+            const particlesContainer = document.querySelector('.hero-background');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 10 + 5 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.backgroundColor = 'rgba(128, 0, 32, 0.1)';
+                particle.style.borderRadius = '50%';
+                particle.style.top = Math.random() * 100 + 'vh';
+                particle.style.left = Math.random() * 100 + 'vw';
+                
+                particlesContainer.appendChild(particle);
+                
+                // Animate particle
+                animateParticle(particle);
+            }
+        }
+        
+        function animateParticle(particle) {
+            const duration = Math.random() * 20 + 10;
+            const xDirection = Math.random() > 0.5 ? 1 : -1;
+            const yDirection = Math.random() > 0.5 ? 1 : -1;
+            
+            particle.animate([
+                { transform: 'translate(0, 0)' },
+                { transform: `translate(${Math.random() * 100 * xDirection}px, ${Math.random() * 100 * yDirection}px)` }
+            ], {
+                duration: duration * 1000,
+                iterations: Infinity,
+                direction: 'alternate'
+            });
+        }
+
+        // Scroll effect for header
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Trigger animations on scroll
+            animateOnScroll();
+        });
+
+        // CTA button functionality
+        document.getElementById('ctaButton').addEventListener('click', function() {
+            // Scroll to first content section
+            document.getElementById('understanding').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            // Add visual feedback
+            const originalText = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+            
+            setTimeout(() => {
+                this.innerHTML = originalText;
+            }, 1000);
+        });
+
+        // Phone CTA functionality
+        document.getElementById('phoneCta').addEventListener('click', function() {
+            // Create a simulated call interface
+            const originalText = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-phone-alt"></i> Calling...';
+            
+            // Create call interface
+            const callInterface = document.createElement('div');
+            callInterface.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.95);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+                color: white;
+                font-family: 'Inter', sans-serif;
+                backdrop-filter: blur(10px);
+            `;
+            
+            callInterface.innerHTML = `
+                <div style="width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(135deg, var(--burgundy) 0%, var(--deep-burgundy) 100%); display: flex; align-items: center; justify-content: center; margin-bottom: 40px; box-shadow: 0 20px 50px rgba(128, 0, 32, 0.5); animation: pulse 2s infinite;">
+                    <i class="fas fa-phone-alt" style="font-size: 5rem; color: white;"></i>
+                </div>
+                <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Calling You Now</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 40px; color: #ccc; text-align: center; max-width: 400px;">
+                    <span style="color: var(--burgundy);">"I'm sorry I missed your call. I'm here now."</span>
+                </p>
+                <div style="display: flex; gap: 20px; margin-top: 20px;">
+                    <button id="answerCall" style="background: #27ae60; color: white; border: none; padding: 15px 40px; font-size: 1.2rem; border-radius: 0; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-phone"></i> Answer
+                    </button>
+                    <button id="endCall" style="background: #e74c3c; color: white; border: none; padding: 15px 40px; font-size: 1.2rem; border-radius: 0; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-phone-slash"></i> End Call
+                    </button>
+                </div>
+                <style>
+                    @keyframes pulse {
+                        0% { transform: scale(1); box-shadow: 0 20px 50px rgba(128, 0, 32, 0.5); }
+                        50% { transform: scale(1.05); box-shadow: 0 25px 60px rgba(128, 0, 32, 0.7); }
+                        100% { transform: scale(1); box-shadow: 0 20px 50px rgba(128, 0, 32, 0.5); }
+                    }
+                </style>
+            `;
+            
+            document.body.appendChild(callInterface);
+            
+            // Add ringing sound effect
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            
+            // Create a simple beep for the ringtone
+            function playRingtone() {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                gainNode.gain.value = 0.1;
+                
+                // Ring pattern: beep-beep-pause
+                const now = audioContext.currentTime;
+                
+                // First beep
+                gainNode.gain.setValueAtTime(0, now);
+                gainNode.gain.linearRampToValueAtTime(0.1, now + 0.1);
+                gainNode.gain.linearRampToValueAtTime(0, now + 0.2);
+                
+                // Second beep
+                gainNode.gain.setValueAtTime(0, now + 0.3);
+                gainNode.gain.linearRampToValueAtTime(0.1, now + 0.4);
+                gainNode.gain.linearRampToValueAtTime(0, now + 0.5);
+                
+                oscillator.start(now);
+                oscillator.stop(now + 0.5);
+            }
+            
+            // Play ringtone every 2 seconds
+            const ringInterval = setInterval(playRingtone, 2000);
+            
+            // Answer call button
+            document.getElementById('answerCall').addEventListener('click', function() {
+                clearInterval(ringInterval);
+                callInterface.innerHTML = `
+                    <div style="width: 200px; height: 200px; border-radius: 50%; background: #27ae60; display: flex; align-items: center; justify-content: center; margin-bottom: 40px;">
+                        <i class="fas fa-phone-alt" style="font-size: 5rem; color: white;"></i>
+                    </div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Connected</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 40px; color: #ccc; text-align: center; max-width: 500px;">
+                        <span style="color: #27ae60; font-size: 1.4rem;">"Thank you for calling me back. I'm truly sorry I missed your call earlier."</span>
+                    </p>
+                    <button id="endConnectedCall" style="background: var(--burgundy); color: white; border: none; padding: 15px 40px; font-size: 1.2rem; border-radius: 0; cursor: pointer; margin-top: 20px;">
+                        <i class="fas fa-phone-slash"></i> End Call
+                    </button>
+                `;
+                
+                document.getElementById('endConnectedCall').addEventListener('click', function() {
+                    document.body.removeChild(callInterface);
+                    const phoneCta = document.getElementById('phoneCta');
+                    phoneCta.innerHTML = originalText;
+                });
+            });
+            
+            // End call button
+            document.getElementById('endCall').addEventListener('click', function() {
+                clearInterval(ringInterval);
+                document.body.removeChild(callInterface);
+                const phoneCta = document.getElementById('phoneCta');
+                phoneCta.innerHTML = originalText;
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0) translateX(0)';
+                    }, 200);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.section-number, .content-title, .content-body, .timeline-title, .timeline-item, .final-title, .final-text, .signature').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Function to trigger animations on scroll
+        function animateOnScroll() {
+            const animatedElements = document.querySelectorAll('.section-number, .content-title, .content-body, .timeline-title, .timeline-item, .final-title, .final-text, .signature');
+            
+            // Add transitions if they're not already added
+            animatedElements.forEach(el => {
+                if (!el.style.transition || el.style.transition === '') {
+                    el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                }
+            });
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add hover effect to visual elements
+        const visualElements = document.querySelectorAll('.visual-element');
+        visualElements.forEach(el => {
+            el.addEventListener('mouseenter', function() {
+                this.style.transform = 'rotate(45deg) scale(1.05)';
+                this.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+            
+            el.addEventListener('mouseleave', function() {
+                this.style.transform = 'rotate(45deg) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
